@@ -1,0 +1,37 @@
+{
+  "routes": [
+    {
+      "id": "blr-hyd",
+      "name": "Bangalore → Hyderabad",
+      "reverse_name": "Hyderabad → Bangalore",
+      "origin": { "code": "BLR", "icao": "VOBL", "name": "Bangalore", "lat": 13.1986, "lon": 77.7068 },
+      "destination": { "code": "HYD", "icao": "VOHS", "name": "Hyderabad", "lat": 17.2403, "lon": 78.4296 },
+      "block_time_min": 70,
+      "distance_km": 500,
+      "coordinates": [
+        [77.7068, 13.1986],
+        [77.7200, 13.2800],
+        [77.7500, 13.4500],
+        [77.7800, 13.6500],
+        [77.8200, 13.9000],
+        [77.8800, 14.2000],
+        [77.9500, 14.5000],
+        [78.0500, 14.8000],
+        [78.1500, 15.1000],
+        [78.2500, 15.4000],
+        [78.3200, 15.7000],
+        [78.3800, 16.0000],
+        [78.4100, 16.3000],
+        [78.4300, 16.6000],
+        [78.4400, 16.9000],
+        [78.4350, 17.1000],
+        [78.4296, 17.2403]
+      ],
+      "segments": [
+        { "name": "Taxi & Climb", "start_min": 0, "end_min": 12 },
+        { "name": "Cruise", "start_min": 12, "end_min": 55 },
+        { "name": "Descent & Landing", "start_min": 55, "end_min": 70 }
+      ]
+    }
+  ]
+}

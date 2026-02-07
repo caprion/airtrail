@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="See what's below during your flight">
+  <link rel="manifest" href="manifest.json">
+  <title>Flight Fun - BLR ↔ HYD</title>
+  
+  <!-- MapLibre GL -->
+  <link href="https://unpkg.com/maplibre-gl@4.1.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.1.0/dist/maplibre-gl.js"></script>
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    header {
+      background: #16213e;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #0f3460;
+    }
+    
+    .flight-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .flight-info h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .elapsed {
+      font-size: 14px;
+      color: #aaa;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    
+    button {
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    button:hover { background: #ff6b6b; }
+    button:disabled { background: #555; cursor: not-allowed; }
+    button.secondary { background: #0f3460; }
+    button.secondary:hover { background: #1a4a7a; }
+    
+    .progress-bar {
+      background: #16213e;
+      padding: 12px 16px;
+      border-bottom: 1px solid #0f3460;
+    }
+    
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    input[type="range"] {
+      flex: 1;
+      height: 8px;
+      -webkit-appearance: none;
+      background: #0f3460;
+      border-radius: 4px;
+      outline: none;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #e94560;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .adjust-btns {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .adjust-btns button {
+      padding: 4px 10px;
+      font-size: 16px;
+      background: #0f3460;
+    }
+    
+    #map {
+      flex: 1;
+      min-height: 0;
+    }
+    
+    .poi-panel {
+      background: #16213e;
+      max-height: 35vh;
+      overflow-y: auto;
+      border-top: 1px solid #0f3460;
+    }
+    
+    .poi-header {
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      background: #0f3460;
+      position: sticky;
+      top: 0;
+    }
+    
+    .poi-list {
+      list-style: none;
+    }
+    
+    .poi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #0f346044;
+      transition: background 0.2s;
+    }
+    
+    .poi-item:hover { background: #0f346033; }
+    .poi-item.passed { opacity: 0.4; }
+    .poi-item.current { background: #e9456022; border-left: 3px solid #e94560; }
+    
+    .poi-icon {
+      font-size: 24px;
+      width: 32px;
+      text-align: center;
+    }
+    
+    .poi-details {
+      flex: 1;
+    }
+    
+    .poi-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .poi-meta {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+    
+    .poi-desc {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+    
+    .poi-eta {
+      font-size: 14px;
+      color: #e94560;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    
+    .side-badge {
+      display: inline-block;
+      background: #0f3460;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      margin-left: 6px;
+    }
+    
+    .side-badge.left { background: #2563eb; }
+    .side-badge.right { background: #16a34a; }
+    
+    .look-banner {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: bold;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      z-index: 100;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .look-banner.left {
+      left: 0;
+      background: linear-gradient(90deg, #2563eb, transparent);
+    }
+    
+    .look-banner.right {
+      right: 0;
+      background: linear-gradient(-90deg, #16a34a, transparent);
+    }
+    
+    .look-banner.active { opacity: 1; }
+    
+    /* Start screen */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .start-screen.hidden { display: none; }
+    
+    .start-screen h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    
+    .start-screen p {
+      color: #888;
+      margin-bottom: 24px;
+    }
+    
+    .route-select {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 300px;
+    }
+    
+    .route-btn {
+      padding: 16px;
+      font-size: 16px;
+      background: #0f3460;
+      text-align: left;
+    }
+    
+    .route-btn:hover { background: #1a4a7a; }
+    
+    .route-btn .route-info {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    .direction-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .direction-toggle button {
+      flex: 1;
+      padding: 8px;
+      font-size: 12px;
+      background: #0f3460;
+    }
+    
+    .direction-toggle button.active {
+      background: #e94560;
+    }
+
+    /* Plane marker */
+    .plane-marker {
+      font-size: 28px;
+      transform-origin: center;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+  </style>
+</head>
+<body>
+  <!-- Start Screen -->
+  <div class="start-screen" id="startScreen">
+    <h1>✈️ Flight Fun</h1>
+    <p>See landmarks during your flight</p>
+    <div class="route-select" id="routeList">
+      <!-- Routes loaded dynamically -->
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <header>
+    <div class="flight-info">
+      <h1 id="flightTitle">✈️ BLR → HYD</h1>
+      <span class="elapsed" id="elapsedTime">Elapsed: 0 min</span>
+    </div>
+    <div class="controls">
+      <button class="secondary" id="resetBtn" onclick="resetFlight()">Reset</button>
+    </div>
+  </header>
+
+  <div class="progress-bar">
+    <div class="progress-container">
+      <span id="progressPercent">0%</span>
+      <input type="range" id="progressSlider" min="0" max="100" value="0" oninput="onSliderChange(this.value)">
+      <div class="adjust-btns">
+        <button onclick="adjustTime(-1)">−</button>
+        <button onclick="adjustTime(1)">+</button>
+      </div>
+    </div>
+    <div class="progress-labels">
+      <span id="segmentLabel">Taxi & Climb</span>
+      <span id="blockTime">Block: 70 min</span>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- Look direction banners -->
+  <div class="look-banner left" id="lookLeft">👈 LOOK LEFT</div>
+  <div class="look-banner right" id="lookRight">LOOK RIGHT 👉</div>
+
+  <div class="poi-panel">
+    <div class="poi-header">📍 Points of Interest</div>
+    <ul class="poi-list" id="poiList"></ul>
+  </div>
+
+  <script>
+    // State
+    let map;
+    let allRoutes = null;
+    let allPois = null;
+    let currentRoute = null;
+    let currentPois = null;
+    let isReversed = false;
+    let elapsedMinutes = 0;
+    let blockTime = 70;
+    let planeMarker = null;
+
+    // Create a circle polygon for visibility ring
+    function createVisibilityRing(center, radiusKm) {
+      const points = 64;
+      const coords = [];
+      const earthRadius = 6371; // km
+      
+      for (let i = 0; i <= points; i++) {
+        const angle = (i / points) * 2 * Math.PI;
+        const lat = center[1] + (radiusKm / earthRadius) * (180 / Math.PI) * Math.sin(angle);
+        const lng = center[0] + (radiusKm / earthRadius) * (180 / Math.PI) * Math.cos(angle) / Math.cos(center[1] * Math.PI / 180);
+        coords.push([lng, lat]);
+      }
+      
+      return {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [coords]
+        }
+      };
+    }
+
+    // Initialize
+    async function init() {
+      // Load public data
+      const [routesRes, poisRes] = await Promise.all([
+        fetch('data/routes.json'),
+        fetch('data/all_pois.json')
+      ]);
+      allRoutes = (await routesRes.json()).routes;
+      allPois = (await poisRes.json()).pois;
+
+      // Try to load private/personal routes (gitignored)
+      try {
+        const [privateRoutesRes, privatePoisRes] = await Promise.all([
+          fetch('data/private/routes.json'),
+          fetch('data/private/all_pois.json')
+        ]);
+        if (privateRoutesRes.ok && privatePoisRes.ok) {
+          const privateRoutes = (await privateRoutesRes.json()).routes;
+          const privatePois = (await privatePoisRes.json()).pois;
+          allRoutes = [...allRoutes, ...privateRoutes];
+          allPois = { ...allPois, ...privatePois };
+          console.log('Loaded private routes:', privateRoutes.length);
+        }
+      } catch (e) {
+        // Private data not available, use public only
+      }
+
+      // Populate route selection
+      populateRouteList();
+
+      // Init map - Stamen Terrain via Stadia Maps (free, terrain colors)
+      map = new maplibregl.Map({
+        container: 'map',
+        style: 'https://tiles.stadiamaps.com/styles/stamen_terrain.json',
+        center: [78.0, 20.0],
+        zoom: 5,
+        attributionControl: true
+      });
+
+      map.on('load', () => {
+        // Add empty route source (will be updated when flight starts)
+        map.addSource('route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } }
+        });
+        
+        map.addLayer({
+          id: 'route-line',
+          type: 'line',
+          source: 'route',
+          paint: {
+            'line-color': '#e94560',
+            'line-width': 4,
+            'line-opacity': 0.8
+          }
+        });
+
+        // Add POIs
+        map.addSource('pois', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: [] }
+        });
+
+        map.addLayer({
+          id: 'poi-labels',
+          type: 'symbol',
+          source: 'pois',
+          layout: {
+            'text-field': ['concat', ['get', 'icon'], ' ', ['get', 'name']],
+            'text-size': 13,
+            'text-anchor': 'left',
+            'text-offset': [0.5, 0],
+            'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold']
+          },
+          paint: {
+            'text-color': '#1a1a2e',
+            'text-halo-color': '#ffffff',
+            'text-halo-width': 2
+          }
+        });
+
+        // Add plane marker
+        const el = document.createElement('div');
+        el.className = 'plane-marker';
+        el.textContent = '✈️';
+        planeMarker = new maplibregl.Marker({ element: el })
+          .setLngLat([78.0, 20.0])
+          .addTo(map);
+
+        // Add visibility ring (approximate visible range at 35,000 ft)
+        map.addSource('visibility-ring', {
+          type: 'geojson',
+          data: createVisibilityRing([78.0, 20.0], 50)
+        });
+
+        map.addLayer({
+          id: 'visibility-ring-fill',
+          type: 'fill',
+          source: 'visibility-ring',
+          paint: {
+            'fill-color': '#e94560',
+            'fill-opacity': 0.05
+          }
+        });
+
+        map.addLayer({
+          id: 'visibility-ring-line',
+          type: 'line',
+          source: 'visibility-ring',
+          paint: {
+            'line-color': '#e94560',
+            'line-width': 2,
+            'line-opacity': 0.4,
+            'line-dasharray': [2, 2]
+          }
+        });
+
+        updateUI();
+      });
+    }
+
+    function populateRouteList() {
+      const list = document.getElementById('routeList');
+      
+      list.innerHTML = `
+        <div class="direction-toggle">
+          <button id="dirForward" class="active" onclick="setDirection(false)">Outbound ✈️→</button>
+          <button id="dirReverse" onclick="setDirection(true)">←✈️ Return</button>
+        </div>
+      ` + allRoutes.map(route => `
+        <button class="route-btn" onclick="startFlight('${route.id}')">
+          <div>🛫 ${route.name}</div>
+          <div class="route-info">${route.distance_km} km • ~${route.block_time_min} min</div>
+        </button>
+      `).join('');
+    }
+
+    function setDirection(reverse) {
+      isReversed = reverse;
+      document.getElementById('dirForward').classList.toggle('active', !reverse);
+      document.getElementById('dirReverse').classList.toggle('active', reverse);
+      
+      // Update button labels
+      const list = document.getElementById('routeList');
+      const buttons = list.querySelectorAll('.route-btn');
+      allRoutes.forEach((route, i) => {
+        const name = reverse ? route.reverse_name : route.name;
+        buttons[i].querySelector('div').textContent = '🛫 ' + name;
+      });
+    }
+
+    function startFlight(routeId) {
+      currentRoute = allRoutes.find(r => r.id === routeId);
+      currentPois = allPois[routeId] || [];
+      blockTime = currentRoute.block_time_min;
+      elapsedMinutes = 0;
+      
+      const name = isReversed ? currentRoute.reverse_name : currentRoute.name;
+      document.getElementById('flightTitle').textContent = '✈️ ' + name;
+      
+      // Update map data
+      const coords = isReversed ? [...currentRoute.coordinates].reverse() : currentRoute.coordinates;
+      
+      map.getSource('route').setData({
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: coords }
+      });
+      
+      // Update POIs on map
+      const poiFeatures = currentPois.map(p => ({
+        type: 'Feature',
+        properties: { name: p.name, icon: p.icon, type: p.type },
+        geometry: { type: 'Point', coordinates: [p.lon, p.lat] }
+      }));
+      map.getSource('pois').setData({ type: 'FeatureCollection', features: poiFeatures });
+      
+      // Center map on route
+      const bounds = coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
+      map.fitBounds(bounds, { padding: 50 });
+      
+      document.getElementById('startScreen').classList.add('hidden');
+      updateUI();
+    }
+
+    function resetFlight() {
+      elapsedMinutes = 0;
+      currentRoute = null;
+      currentPois = null;
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function onSliderChange(value) {
+      elapsedMinutes = (value / 100) * blockTime;
+      updateUI();
+    }
+
+    function adjustTime(delta) {
+      elapsedMinutes = Math.max(0, Math.min(blockTime, elapsedMinutes + delta));
+      updateUI();
+    }
+
+    function getPositionAlongRoute(progress) {
+      if (!currentRoute) return [78.0, 20.0];
+      
+      const coords = currentRoute.coordinates;
+      const orderedCoords = isReversed ? [...coords].reverse() : coords;
+      
+      const totalPoints = orderedCoords.length - 1;
+      const exactIndex = progress * totalPoints;
+      const index = Math.floor(exactIndex);
+      const fraction = exactIndex - index;
+      
+      if (index >= totalPoints) {
+        return orderedCoords[totalPoints];
+      }
+      
+      const start = orderedCoords[index];
+      const end = orderedCoords[index + 1];
+      
+      return [
+        start[0] + (end[0] - start[0]) * fraction,
+        start[1] + (end[1] - start[1]) * fraction
+      ];
+    }
+
+    function getHeading(pos1, pos2) {
+      const dx = pos2[0] - pos1[0];
+      const dy = pos2[1] - pos1[1];
+      return Math.atan2(dx, dy) * (180 / Math.PI);
+    }
+
+    function getCurrentSegment(elapsed) {
+      if (!currentRoute) return 'Ready';
+      
+      const segments = currentRoute.segments;
+      for (const seg of segments) {
+        if (elapsed >= seg.start_min && elapsed < seg.end_min) {
+          return seg.name;
+        }
+      }
+      return segments[segments.length - 1].name;
+    }
+
+    function updateUI() {
+      const progress = Math.min(1, elapsedMinutes / blockTime);
+      
+      // Update progress bar
+      document.getElementById('progressSlider').value = progress * 100;
+      document.getElementById('progressPercent').textContent = Math.round(progress * 100) + '%';
+      document.getElementById('elapsedTime').textContent = `Elapsed: ${Math.round(elapsedMinutes)} min`;
+      document.getElementById('segmentLabel').textContent = getCurrentSegment(elapsedMinutes);
+      document.getElementById('blockTime').textContent = `Block: ${blockTime} min`;
+
+      // Update plane position
+      const position = getPositionAlongRoute(progress);
+      if (planeMarker) {
+        planeMarker.setLngLat(position);
+        
+        // Calculate heading for next point
+        const nextProgress = Math.min(1, progress + 0.05);
+        const nextPosition = getPositionAlongRoute(nextProgress);
+        const heading = getHeading(position, nextPosition);
+        planeMarker.getElement().style.transform = `rotate(${heading - 45}deg)`;
+      }
+
+      // Center map on plane
+      if (map) {
+        map.easeTo({ center: position, duration: 300 });
+        
+        // Update visibility ring position
+        if (map.getSource('visibility-ring')) {
+          map.getSource('visibility-ring').setData(createVisibilityRing(position, 50));
+        }
+      }
+
+      // Update look banners based on current/upcoming POI
+      updateLookBanners();
+
+      // Update POI list
+      updatePOIList();
+    }
+
+    function updateLookBanners() {
+      const leftBanner = document.getElementById('lookLeft');
+      const rightBanner = document.getElementById('lookRight');
+      
+      if (!currentPois || currentPois.length === 0) {
+        leftBanner.classList.remove('active');
+        rightBanner.classList.remove('active');
+        return;
+      }
+      
+      // Get POIs with adjusted ETAs for direction
+      let pois = currentPois.map(p => ({ ...p }));
+      
+      if (isReversed) {
+        pois = pois.map(p => ({
+          ...p,
+          eta_min: blockTime - p.eta_min,
+          side: p.side === 'L' ? 'R' : 'L'
+        }));
+      }
+      
+      // Find POIs that are "now" (within 3 minutes)
+      const nearbyPOIs = pois.filter(p => {
+        const remaining = p.eta_min - elapsedMinutes;
+        return remaining >= -1 && remaining <= 3;
+      });
+      
+      // Show banners based on current POIs
+      const hasLeft = nearbyPOIs.some(p => p.side === 'L');
+      const hasRight = nearbyPOIs.some(p => p.side === 'R');
+      
+      leftBanner.classList.toggle('active', hasLeft);
+      rightBanner.classList.toggle('active', hasRight);
+    }
+
+    function updatePOIList() {
+      const list = document.getElementById('poiList');
+      
+      if (!currentPois || currentPois.length === 0) {
+        list.innerHTML = '<li class="poi-item"><div class="poi-details"><div class="poi-name">Select a route to see landmarks</div></div></li>';
+        return;
+      }
+      
+      // Get POIs with adjusted ETAs for direction
+      let pois = currentPois.map(p => ({ ...p, coords: [p.lon, p.lat] }));
+      
+      if (isReversed) {
+        // Reverse ETAs for opposite direction
+        pois = pois.map(p => ({
+          ...p,
+          eta_min: blockTime - p.eta_min,
+          side: p.side === 'L' ? 'R' : 'L' // Flip sides
+        }));
+      }
+      
+      pois.sort((a, b) => a.eta_min - b.eta_min);
+      
+      list.innerHTML = pois.map(poi => {
+        const remaining = poi.eta_min - elapsedMinutes;
+        const isPassed = remaining < -2;
+        const isCurrent = remaining >= -2 && remaining <= 5;
+        
+        let etaText;
+        if (remaining < 0) {
+          etaText = 'Passed';
+        } else if (remaining < 1) {
+          etaText = 'Now!';
+        } else {
+          etaText = `${Math.round(remaining)} min`;
+        }
+        
+        const classes = ['poi-item'];
+        if (isPassed) classes.push('passed');
+        if (isCurrent) classes.push('current');
+        
+        return `
+          <li class="${classes.join(' ')}" onclick="focusPOI([${poi.coords}])">
+            <span class="poi-icon">${poi.icon}</span>
+            <div class="poi-details">
+              <div class="poi-name">
+                ${poi.name}
+                <span class="side-badge ${poi.side === 'L' ? 'left' : 'right'}">${poi.side === 'L' ? '👈 Left Window' : 'Right Window 👉'}</span>
+              </div>
+              <div class="poi-meta">${poi.type}</div>
+              <div class="poi-desc">${poi.description}</div>
+            </div>
+            <div class="poi-eta">${etaText}</div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function focusPOI(coords) {
+      map.flyTo({ center: coords, zoom: 10, duration: 500 });
+    }
+
+    // Auto-advance time (simulate flight)
+    let autoAdvance = false;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === ' ') {
+        autoAdvance = !autoAdvance;
+        if (autoAdvance) {
+          const interval = setInterval(() => {
+            if (!autoAdvance || elapsedMinutes >= blockTime) {
+              clearInterval(interval);
+              return;
+            }
+            elapsedMinutes += 0.5;
+            updateUI();
+          }, 500);
+        }
+      }
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('SW registered'))
+        .catch(err => console.error('SW error:', err));
+    }
+
+    // Start
+    init();
+  </script>
+</body>
+</html>

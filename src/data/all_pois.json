@@ -1,0 +1,106 @@
+{
+  "pois": {
+    "blr-hyd": [
+      {
+        "name": "Nandi Hills",
+        "type": "peak",
+        "icon": "⛰️",
+        "side": "L",
+        "eta_min": 8,
+        "lat": 13.3702,
+        "lon": 77.6835,
+        "description": "Hill fortress, 1478m. Popular sunrise spot near Bangalore."
+      },
+      {
+        "name": "Penukonda",
+        "type": "city",
+        "icon": "🏙️",
+        "side": "R",
+        "eta_min": 18,
+        "lat": 14.0800,
+        "lon": 77.4200,
+        "description": "Historic town, former Vijayanagara capital. Fort ruins visible."
+      },
+      {
+        "name": "Penna River",
+        "type": "river",
+        "icon": "💧",
+        "side": "R",
+        "eta_min": 25,
+        "lat": 14.5500,
+        "lon": 78.1000,
+        "description": "Major river flowing east to Bay of Bengal. ~600 km long."
+      },
+      {
+        "name": "Anantapur",
+        "type": "city",
+        "icon": "🏙️",
+        "side": "L",
+        "eta_min": 28,
+        "lat": 14.6819,
+        "lon": 77.6006,
+        "description": "District HQ in Andhra Pradesh. Known for diamond mines nearby."
+      },
+      {
+        "name": "Tungabhadra River",
+        "type": "river",
+        "icon": "💧",
+        "side": "L",
+        "eta_min": 35,
+        "lat": 15.3000,
+        "lon": 77.7500,
+        "description": "Sacred river, tributary of Krishna. Dam visible from air."
+      },
+      {
+        "name": "Kurnool",
+        "type": "city",
+        "icon": "🏙️",
+        "side": "R",
+        "eta_min": 38,
+        "lat": 15.8281,
+        "lon": 78.0373,
+        "description": "Former capital of Andhra. Gateway to Belum Caves."
+      },
+      {
+        "name": "Srisailam Reservoir",
+        "type": "lake",
+        "icon": "🏞️",
+        "side": "R",
+        "eta_min": 45,
+        "lat": 16.0894,
+        "lon": 78.8689,
+        "description": "Large dam on Krishna River. Temple town. Tiger reserve."
+      },
+      {
+        "name": "Mahbubnagar",
+        "type": "city",
+        "icon": "🏙️",
+        "side": "L",
+        "eta_min": 50,
+        "lat": 16.7488,
+        "lon": 77.9860,
+        "description": "District in Telangana. Agricultural region."
+      },
+      {
+        "name": "Himayat Sagar",
+        "type": "lake",
+        "icon": "🏞️",
+        "side": "L",
+        "eta_min": 58,
+        "lat": 17.3100,
+        "lon": 78.3500,
+        "description": "Reservoir supplying Hyderabad. Built 1927."
+      },
+      {
+        "name": "Hussain Sagar",
+        "type": "lake",
+        "icon": "🏞️",
+        "side": "R",
+        "eta_min": 63,
+        "lat": 17.4239,
+        "lon": 78.4800,
+        "description": "Heart-shaped lake in Hyderabad. Giant Buddha statue."
+      }
+    ]
+  }
+}
