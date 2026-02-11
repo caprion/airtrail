@@ -1,0 +1,226 @@
+{
+  "route_id": "blr-hyd",
+  "generated": true,
+  "pois": [
+    {
+      "name": "Adavigollavarahalli",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 4,
+      "lat": 13.4538,
+      "lon": 77.7715,
+      "description": "Adavigollavarahalli  is a village in the southern state of Karnataka, India. It is located in the Chik Ballapur taluk of Kolar district in Karnataka."
+    },
+    {
+      "name": "Meluru",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 4,
+      "lat": 13.5,
+      "lon": 77.8,
+      "description": "Meluru (Melur Village) and Grama Panchayat are in Sidlaghatta Taluk. It is 20 km from Chikkaballapura district, 20 km from Bengaluru International..."
+    },
+    {
+      "name": "Adegarahalli",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 4,
+      "lat": 13.59,
+      "lon": 77.76,
+      "description": "Adegarahalli  is a centrally located village in Karnataka. It is located 20 km (12 mi) from Chickballapur, 3 km (1.9 mi) from Mandikal in..."
+    },
+    {
+      "name": "Mandikal",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 4,
+      "lat": 13.6,
+      "lon": 77.7333,
+      "description": "Mandikal (Kannada: \u0cae\u0c82\u0ca1\u0cbf\u0c95\u0cb2\u0ccd) is a village located in present Chikkaballapura taluk, Karnataka, India. As of 2011, it had a population of 910."
+    },
+    {
+      "name": "Adinarayanahalli",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 7,
+      "lat": 13.7333,
+      "lon": 77.75,
+      "description": "Adinarayanahalli  is a village in the southern state of Karnataka, India. It is located in the Gudibanda taluk of Kolar district in Karnataka."
+    },
+    {
+      "name": "Belum Caves",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 27,
+      "lat": 15.1042,
+      "lon": 78.1306,
+      "description": "The Belum Caves, located in Nandyala district of Andhra Pradesh's Rayalaseema region, is the second largest cave system on the Indian subcontinent,..."
+    },
+    {
+      "name": "Nandavaram",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 33,
+      "lat": 15.375,
+      "lon": 78.28,
+      "description": "Nandavaram is a village in the Banaganapalle mandal of the Kurnool district of Andhra Pradesh, India.\nNandavaram village is famous for the temple of..."
+    },
+    {
+      "name": "Banaganapalle Assembly constituency",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 33,
+      "lat": 15.32,
+      "lon": 78.23,
+      "description": "Banaganapalle Assembly constituency is a constituency in Nandyal district of Andhra Pradesh that elects representatives to the Andhra Pradesh..."
+    },
+    {
+      "name": "Banaganapalli",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 33,
+      "lat": 15.3167,
+      "lon": 78.2333,
+      "description": "Banaganapalli is a town in the state of Andhra Pradesh, India. It lies in Nandyal district, 38 km west of the city of Nandyal."
+    },
+    {
+      "name": "Banganapalle State",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 33,
+      "lat": 15.3167,
+      "lon": 78.2333,
+      "description": "Banganapalle State was one of the princely states of India during the period of the British Raj. The state was founded in 1665 and had its capital in..."
+    },
+    {
+      "name": "Kurnool Ultra Mega Solar Park",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 38,
+      "lat": 15.6815,
+      "lon": 78.2837,
+      "description": "Kurnool Ultra Mega Solar Park in Andhra Pradesh is a solar park spread over a total area of 24 square kilometres (9.3 sq mi) in Panyam mandal of..."
+    },
+    {
+      "name": "Chintalapalle",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 43,
+      "lat": 15.7361,
+      "lon": 78.2861,
+      "description": "Chintalapalle is a village in Midthur mandal, located in Kurnool district of the Indian state of Andhra Pradesh."
+    },
+    {
+      "name": "Peddakarpamula",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 48,
+      "lat": 16.2921,
+      "lon": 78.3636,
+      "description": "Peddakarpamula is a village in Nagarkurnool district, Telangana, India, 24 km from Nagar Kurnool. It is the major gram panchayat in Kollapur..."
+    },
+    {
+      "name": "Bacharam",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 48,
+      "lat": 16.2667,
+      "lon": 78.3667,
+      "description": "Bacharam is a village in Rangareddy district in Telangana, India. It falls under Hayathnagar mandal."
+    },
+    {
+      "name": "Padakal",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 64,
+      "lat": 16.9351,
+      "lon": 78.4008,
+      "description": "Padakal or Padkal or Padakallu is a village in Talakondapalle mandal of Ranga Reddy district in Telangana, India. It is 15 km away from Srisailam..."
+    },
+    {
+      "name": "Maheshwaram Assembly constituency",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 67,
+      "lat": 17.13,
+      "lon": 78.43,
+      "description": "Maheshwaram Assembly constituency is a constituency of the Telangana Legislative Assembly, India. It is one of the 14 constituencies in Ranga Reddy..."
+    },
+    {
+      "name": "Rajiv Gandhi International Airport",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 67,
+      "lat": 17.23,
+      "lon": 78.4319,
+      "description": "Rajiv Gandhi International Airport (IATA: HYD, ICAO: VOHS) is an international airport that serves Hyderabad, the capital of the Indian state of..."
+    },
+    {
+      "name": "Chinna Gollapally",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 67,
+      "lat": 17.2374,
+      "lon": 78.399,
+      "description": "Chinna Gollapally is a Panchayat in Ranga Reddy district, Telangana, India. It falls under Shamshabad mandal."
+    },
+    {
+      "name": "Kandukur, Ranga Reddy district",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 67,
+      "lat": 17.2603,
+      "lon": 78.3969,
+      "description": "Kandukur is a village in Ranga Reddy district of the Indian state of Telangana. It is located in Kandukur mandal of Kandukur revenue division."
+    },
+    {
+      "name": "Shamshabad, Hyderabad",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 67,
+      "lat": 17.2603,
+      "lon": 78.3969,
+      "description": "Shamshabad is a census town in the Indian state of Telangana. It is located in Shamshabad mandal of Rajendranagar revenue division."
+    },
+    {
+      "name": "Umdanagar railway station",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "L",
+      "eta_min": 67,
+      "lat": 17.2634,
+      "lon": 78.3932,
+      "description": "The Umdanagar railway station is a fifth grade suburban (SG\u20135) category Indian railway station in Hyderabad railway division of South Central Railway..."
+    },
+    {
+      "name": "Tukkuguda",
+      "type": "landmark",
+      "icon": "\ud83d\udccd",
+      "side": "R",
+      "eta_min": 67,
+      "lat": 17.2092,
+      "lon": 78.4764,
+      "description": "Tukkuguda is a municipality in Rangareddy district, Telangana, India. It falls under Maheswaram mandal."
+    }
+  ]
+}
